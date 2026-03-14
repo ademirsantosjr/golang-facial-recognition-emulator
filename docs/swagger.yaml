@@ -1,0 +1,179 @@
+basePath: /
+definitions:
+  main.CreateUserRequest:
+    properties:
+      object:
+        type: string
+      values:
+        items:
+          $ref: '#/definitions/main.CreateUserValue'
+        type: array
+    required:
+    - object
+    type: object
+  main.CreateUserResponse:
+    properties:
+      ids:
+        items:
+          type: integer
+        type: array
+    type: object
+  main.CreateUserValue:
+    properties:
+      begin_time:
+        type: integer
+      end_time:
+        type: integer
+      image_timestamp:
+        type: integer
+      last_access:
+        type: integer
+      name:
+        type: string
+      password:
+        type: string
+      registration:
+        type: string
+      salt:
+        type: string
+      user_type_id:
+        type: integer
+    type: object
+  main.LoadUserRequest:
+    description: 'Request to load objects - object field accepts: users, groups'
+    properties:
+      object:
+        description: Object type to load (users, groups)
+        type: string
+    required:
+    - object
+    type: object
+  main.LoadUserResponse:
+    properties:
+      users:
+        items:
+          $ref: '#/definitions/main.UserObject'
+        type: array
+    type: object
+  main.LoginRequest:
+    properties:
+      login:
+        type: string
+      password:
+        type: string
+    required:
+    - login
+    - password
+    type: object
+  main.LoginResponse:
+    properties:
+      session:
+        type: string
+    type: object
+  main.UserObject:
+    properties:
+      begin_time:
+        type: integer
+      end_time:
+        type: integer
+      id:
+        type: integer
+      image_timestamp:
+        type: integer
+      last_access:
+        type: integer
+      name:
+        type: string
+      password:
+        type: string
+      registration:
+        type: string
+      salt:
+        type: string
+      user_type_id:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: 'Request to load objects - object field accepts: users, groups'
+  title: ControlID API
+  version: "1.0"
+paths:
+  /create_objects.fcgi:
+    post:
+      consumes:
+      - application/json
+      description: Create users in the system
+      parameters:
+      - description: Session ID
+        in: query
+        name: session
+        required: true
+        type: string
+      - description: Object request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/main.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.CreateUserResponse'
+      summary: Create Objects
+      tags:
+      - Users
+  /load_objects.fcgi:
+    post:
+      consumes:
+      - application/json
+      description: Load objects from the system (e.g., users, groups)
+      parameters:
+      - description: Session ID
+        in: query
+        name: session
+        required: true
+        type: string
+      - description: Object request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/main.LoadUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.LoadUserResponse'
+      summary: Load Objects
+      tags:
+      - Objects
+  /login.fcgi:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate and get session
+      parameters:
+      - description: Credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/main.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.LoginResponse'
+      summary: Login
+      tags:
+      - Session
+swagger: "2.0"

@@ -1,0 +1,273 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Request to load objects - object field accepts: users, groups",
+        "title": "ControlID API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/create_objects.fcgi": {
+            "post": {
+                "description": "Create users in the system",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Create Objects",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Session ID",
+                        "name": "session",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "description": "Object request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.CreateUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.CreateUserResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/load_objects.fcgi": {
+            "post": {
+                "description": "Load objects from the system (e.g., users, groups)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Objects"
+                ],
+                "summary": "Load Objects",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Session ID",
+                        "name": "session",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "description": "Object request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.LoadUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.LoadUserResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/login.fcgi": {
+            "post": {
+                "description": "Authenticate and get session",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Session"
+                ],
+                "summary": "Login",
+                "parameters": [
+                    {
+                        "description": "Credentials",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.LoginResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "main.CreateUserRequest": {
+            "type": "object",
+            "required": [
+                "object"
+            ],
+            "properties": {
+                "object": {
+                    "type": "string"
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/main.CreateUserValue"
+                    }
+                }
+            }
+        },
+        "main.CreateUserResponse": {
+            "type": "object",
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "main.CreateUserValue": {
+            "type": "object",
+            "properties": {
+                "begin_time": {
+                    "type": "integer"
+                },
+                "end_time": {
+                    "type": "integer"
+                },
+                "image_timestamp": {
+                    "type": "integer"
+                },
+                "last_access": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "registration": {
+                    "type": "string"
+                },
+                "salt": {
+                    "type": "string"
+                },
+                "user_type_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "main.LoadUserRequest": {
+            "description": "Request to load objects - object field accepts: users, groups",
+            "type": "object",
+            "required": [
+                "object"
+            ],
+            "properties": {
+                "object": {
+                    "description": "Object type to load (users, groups)",
+                    "type": "string"
+                }
+            }
+        },
+        "main.LoadUserResponse": {
+            "type": "object",
+            "properties": {
+                "users": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/main.UserObject"
+                    }
+                }
+            }
+        },
+        "main.LoginRequest": {
+            "type": "object",
+            "required": [
+                "login",
+                "password"
+            ],
+            "properties": {
+                "login": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "main.LoginResponse": {
+            "type": "object",
+            "properties": {
+                "session": {
+                    "type": "string"
+                }
+            }
+        },
+        "main.UserObject": {
+            "type": "object",
+            "properties": {
+                "begin_time": {
+                    "type": "integer"
+                },
+                "end_time": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "image_timestamp": {
+                    "type": "integer"
+                },
+                "last_access": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "registration": {
+                    "type": "string"
+                },
+                "salt": {
+                    "type": "string"
+                },
+                "user_type_id": {
+                    "type": "integer"
+                }
+            }
+        }
+    }
+}
