@@ -1,0 +1,95 @@
+version: '3.8'
+
+# Docker-compose using bridge network with port mapping
+# Each device accessible via localhost on different ports
+
+services:
+  device001:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controlid-device001
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/device1:/app/data
+    command: ["./controlid-api", "-db", "/app/data/controlid.db", "-port", "8080", "-device", "device001", "-latency", "3"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  device002:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controlid-device002
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./data/device2:/app/data
+    command: ["./controlid-api", "-db", "/app/data/controlid.db", "-port", "8080", "-device", "device002", "-latency", "3"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  device003:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controlid-device003
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./data/device3:/app/data
+    command: ["./controlid-api", "-db", "/app/data/controlid.db", "-port", "8080", "-device", "device003", "-latency", "3"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  device004:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controlid-device004
+    ports:
+      - "8083:8080"
+    volumes:
+      - ./data/device4:/app/data
+    command: ["./controlid-api", "-db", "/app/data/controlid.db", "-port", "8080", "-device", "device004", "-latency", "3"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  device005:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: controlid-device005
+    ports:
+      - "8084:8080"
+    volumes:
+      - ./data/device5:/app/data
+    command: ["./controlid-api", "-db", "/app/data/controlid.db", "-port", "8080", "-device", "device005", "-latency", "3"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
