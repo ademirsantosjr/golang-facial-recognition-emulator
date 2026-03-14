@@ -29,5 +29,8 @@ out/ # JetBrains output directory
 .AppleDouble
 .LSOverride
 
+# Project-specific binaries
+controlid-api
+
 # Postman Collections
 *.postman_collection.json
