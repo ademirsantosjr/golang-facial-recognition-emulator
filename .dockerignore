@@ -1,0 +1,10 @@
+*.db
+*.db-journal
+data/
+docs/
+*.yaml
+*.json
+.DS_Store
+*.md
+controlid-api
+controlid_api

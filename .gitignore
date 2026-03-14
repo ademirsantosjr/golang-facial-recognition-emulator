@@ -1,0 +1,33 @@
+# Binaries for programs
+*.exe
+*.test
+*.prof
+
+# Compiled Object files, Static and Dynamic libs (Shared Objects)
+*.o
+*.a
+*.so
+
+# Folders
+_obj
+_test
+bin/ # Common practice to put binaries in a 'bin' folder
+pkg/ # Sometimes used for compiled packages
+
+# Architecture-specific extensions/prefixes
+*[568vq].out
+[568vq].out
+
+# IDE-specific files (e.g., VS Code, GoLand, etc.)
+.idea/ # GoLand/IntelliJ project files
+.vscode/ # VS Code settings (optional, if you don't share settings)
+*.iml # JetBrains IDE files
+out/ # JetBrains output directory
+
+# Operating System files
+.DS_Store # macOS files
+.AppleDouble
+.LSOverride
+
+# Postman Collections
+*.postman_collection.json
